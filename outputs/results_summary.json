@@ -1,0 +1,1347 @@
+{
+  "dataset": {
+    "source": "UCI Machine Learning Repository - Student Performance (student-mat.csv)",
+    "url": "https://archive.ics.uci.edu/dataset/320/student+performance",
+    "rows": 395,
+    "columns": 33,
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "numerical_cols_raw": [
+      "age",
+      "Medu",
+      "Fedu",
+      "traveltime",
+      "studytime",
+      "failures",
+      "famrel",
+      "freetime",
+      "goout",
+      "Dalc",
+      "Walc",
+      "health",
+      "absences",
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "categorical_cols_raw": [
+      "school",
+      "sex",
+      "address",
+      "famsize",
+      "Pstatus",
+      "Mjob",
+      "Fjob",
+      "reason",
+      "guardian",
+      "schoolsup",
+      "famsup",
+      "paid",
+      "activities",
+      "nursery",
+      "higher",
+      "internet",
+      "romantic"
+    ],
+    "pass_count": 265,
+    "fail_count": 130,
+    "pass_pct": 67.09,
+    "fail_pct": 32.91,
+    "g1_mean": 10.91,
+    "g2_mean": 10.71,
+    "g3_mean": 10.42,
+    "absences_mean": 5.71,
+    "absences_median": 4.0,
+    "absences_max": 75,
+    "corr_g2_target": 0.725,
+    "corr_g1_target": 0.665,
+    "corr_failures_target": -0.338,
+    "corr_absences_target": -0.092
+  },
+  "feature_selection": {
+    "selected_numerical": [
+      "G1",
+      "G2",
+      "studytime",
+      "failures",
+      "absences",
+      "traveltime",
+      "freetime",
+      "goout"
+    ],
+    "selected_categorical": [
+      "schoolsup",
+      "famsup",
+      "paid",
+      "activities",
+      "higher",
+      "internet"
+    ],
+    "total_selected": 14,
+    "excluded_sensitive_or_demographic": [
+      "school",
+      "sex",
+      "age",
+      "address",
+      "famsize",
+      "Pstatus",
+      "Medu",
+      "Fedu",
+      "Mjob",
+      "Fjob",
+      "reason",
+      "guardian",
+      "nursery",
+      "romantic",
+      "famrel",
+      "Dalc",
+      "Walc",
+      "health"
+    ],
+    "excluded_target_leakage": [
+      "G3"
+    ]
+  },
+  "split": {
+    "train_rows": 316,
+    "test_rows": 79,
+    "train_pass": 212,
+    "train_fail": 104,
+    "test_pass": 53,
+    "test_fail": 26,
+    "random_state": 42
+  },
+  "baseline": {
+    "cv_accuracy_mean": 0.6708829365079364,
+    "cv_accuracy_std": 0.006167571842210162,
+    "cv_f1_macro_mean": 0.40150590724739904,
+    "cv_f1_macro_std": 0.0021997656040933346,
+    "cv_recall_fail_mean": 0.0,
+    "train_metrics": {
+      "accuracy": 0.6708860759493671,
+      "precision_pass": 0.6708860759493671,
+      "recall_pass": 1.0,
+      "f1_pass": 0.803030303030303,
+      "precision_fail": 0.0,
+      "recall_fail": 0.0,
+      "f1_fail": 0.0,
+      "precision_macro": 0.33544303797468356,
+      "recall_macro": 0.5,
+      "f1_macro": 0.4015151515151515,
+      "f1_weighted": 0.5387418488684311,
+      "confusion_matrix": [
+        [
+          0,
+          104
+        ],
+        [
+          0,
+          212
+        ]
+      ],
+      "tn_fail_correct": 0,
+      "fp_fail_predicted_pass": 104,
+      "fn_pass_predicted_fail": 0,
+      "tp_pass_correct": 212,
+      "roc_auc": null
+    },
+    "test_metrics": {
+      "accuracy": 0.6708860759493671,
+      "precision_pass": 0.6708860759493671,
+      "recall_pass": 1.0,
+      "f1_pass": 0.803030303030303,
+      "precision_fail": 0.0,
+      "recall_fail": 0.0,
+      "f1_fail": 0.0,
+      "precision_macro": 0.33544303797468356,
+      "recall_macro": 0.5,
+      "f1_macro": 0.4015151515151515,
+      "f1_weighted": 0.5387418488684311,
+      "confusion_matrix": [
+        [
+          0,
+          26
+        ],
+        [
+          0,
+          53
+        ]
+      ],
+      "tn_fail_correct": 0,
+      "fp_fail_predicted_pass": 26,
+      "fn_pass_predicted_fail": 0,
+      "tp_pass_correct": 53,
+      "roc_auc": 0.5
+    }
+  },
+  "initial_models": {
+    "Logistic Regression": {
+      "cv_accuracy_mean": 0.9050099206349206,
+      "cv_accuracy_std": 0.01761995251859009,
+      "cv_f1_macro_mean": 0.8921085332688259,
+      "cv_f1_macro_std": 0.0158406928593358,
+      "cv_recall_fail_mean": 0.8457142857142858,
+      "cv_recall_fail_std": 0.048337438249331496,
+      "cv_f1_fail_mean": 0.855276611363568,
+      "train_metrics": {
+        "accuracy": 0.9335443037974683,
+        "precision_pass": 0.9400921658986175,
+        "recall_pass": 0.9622641509433962,
+        "f1_pass": 0.951048951048951,
+        "precision_fail": 0.9191919191919192,
+        "recall_fail": 0.875,
+        "f1_fail": 0.896551724137931,
+        "precision_macro": 0.9296420425452684,
+        "recall_macro": 0.9186320754716981,
+        "f1_macro": 0.923800337593441,
+        "f1_weighted": 0.9331131548503876,
+        "confusion_matrix": [
+          [
+            91,
+            13
+          ],
+          [
+            8,
+            204
+          ]
+        ],
+        "tn_fail_correct": 91,
+        "fp_fail_predicted_pass": 13,
+        "fn_pass_predicted_fail": 8,
+        "tp_pass_correct": 204,
+        "roc_auc": 0.98394412191582
+      },
+      "test_metrics": {
+        "accuracy": 0.8354430379746836,
+        "precision_pass": 0.9166666666666666,
+        "recall_pass": 0.8301886792452831,
+        "f1_pass": 0.8712871287128713,
+        "precision_fail": 0.7096774193548387,
+        "recall_fail": 0.8461538461538461,
+        "f1_fail": 0.7719298245614035,
+        "precision_macro": 0.8131720430107527,
+        "recall_macro": 0.8381712626995645,
+        "f1_macro": 0.8216084766371374,
+        "f1_weighted": 0.8385872564604894,
+        "confusion_matrix": [
+          [
+            22,
+            4
+          ],
+          [
+            9,
+            44
+          ]
+        ],
+        "tn_fail_correct": 22,
+        "fp_fail_predicted_pass": 4,
+        "fn_pass_predicted_fail": 9,
+        "tp_pass_correct": 44,
+        "roc_auc": 0.9390420899854862
+      },
+      "classification_report": "              precision    recall  f1-score   support\n\n        FAIL       0.71      0.85      0.77        26\n        PASS       0.92      0.83      0.87        53\n\n    accuracy                           0.84        79\n   macro avg       0.81      0.84      0.82        79\nweighted avg       0.85      0.84      0.84        79\n"
+    },
+    "Decision Tree": {
+      "cv_accuracy_mean": 0.8765376984126985,
+      "cv_accuracy_std": 0.027478726110155418,
+      "cv_f1_macro_mean": 0.8609111534290068,
+      "cv_f1_macro_std": 0.02387576294549737,
+      "cv_recall_fail_mean": 0.8171428571428571,
+      "cv_recall_fail_std": 0.05598833697790122,
+      "cv_f1_fail_mean": 0.8153645852893974,
+      "train_metrics": {
+        "accuracy": 1.0,
+        "precision_pass": 1.0,
+        "recall_pass": 1.0,
+        "f1_pass": 1.0,
+        "precision_fail": 1.0,
+        "recall_fail": 1.0,
+        "f1_fail": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "confusion_matrix": [
+          [
+            104,
+            0
+          ],
+          [
+            0,
+            212
+          ]
+        ],
+        "tn_fail_correct": 104,
+        "fp_fail_predicted_pass": 0,
+        "fn_pass_predicted_fail": 0,
+        "tp_pass_correct": 212,
+        "roc_auc": 1.0
+      },
+      "test_metrics": {
+        "accuracy": 0.8481012658227848,
+        "precision_pass": 0.9361702127659575,
+        "recall_pass": 0.8301886792452831,
+        "f1_pass": 0.88,
+        "precision_fail": 0.71875,
+        "recall_fail": 0.8846153846153846,
+        "f1_fail": 0.7931034482758621,
+        "precision_macro": 0.8274601063829787,
+        "recall_macro": 0.8574020319303338,
+        "f1_macro": 0.836551724137931,
+        "f1_weighted": 0.8514011348756002,
+        "confusion_matrix": [
+          [
+            23,
+            3
+          ],
+          [
+            9,
+            44
+          ]
+        ],
+        "tn_fail_correct": 23,
+        "fp_fail_predicted_pass": 3,
+        "fn_pass_predicted_fail": 9,
+        "tp_pass_correct": 44,
+        "roc_auc": 0.8574020319303338
+      },
+      "classification_report": "              precision    recall  f1-score   support\n\n        FAIL       0.72      0.88      0.79        26\n        PASS       0.94      0.83      0.88        53\n\n    accuracy                           0.85        79\n   macro avg       0.83      0.86      0.84        79\nweighted avg       0.86      0.85      0.85        79\n"
+    },
+    "KNN": {
+      "cv_accuracy_mean": 0.825892857142857,
+      "cv_accuracy_std": 0.039095358125472275,
+      "cv_f1_macro_mean": 0.7883170264886888,
+      "cv_f1_macro_std": 0.041960189627219514,
+      "cv_recall_fail_mean": 0.6161904761904762,
+      "cv_recall_fail_std": 0.07640446141002506,
+      "cv_f1_fail_mean": 0.7000620683626192,
+      "train_metrics": {
+        "accuracy": 0.8955696202531646,
+        "precision_pass": 0.8908296943231441,
+        "recall_pass": 0.9622641509433962,
+        "f1_pass": 0.9251700680272109,
+        "precision_fail": 0.9080459770114943,
+        "recall_fail": 0.7596153846153846,
+        "f1_fail": 0.8272251308900523,
+        "precision_macro": 0.8994378356673192,
+        "recall_macro": 0.8609397677793904,
+        "f1_macro": 0.8761975994586316,
+        "f1_weighted": 0.892935025425108,
+        "confusion_matrix": [
+          [
+            79,
+            25
+          ],
+          [
+            8,
+            204
+          ]
+        ],
+        "tn_fail_correct": 79,
+        "fp_fail_predicted_pass": 25,
+        "fn_pass_predicted_fail": 8,
+        "tp_pass_correct": 204,
+        "roc_auc": 0.9689314223512336
+      },
+      "test_metrics": {
+        "accuracy": 0.8227848101265823,
+        "precision_pass": 0.8679245283018868,
+        "recall_pass": 0.8679245283018868,
+        "f1_pass": 0.8679245283018868,
+        "precision_fail": 0.7307692307692307,
+        "recall_fail": 0.7307692307692307,
+        "f1_fail": 0.7307692307692307,
+        "precision_macro": 0.7993468795355587,
+        "recall_macro": 0.7993468795355587,
+        "f1_macro": 0.7993468795355587,
+        "f1_weighted": 0.8227848101265823,
+        "confusion_matrix": [
+          [
+            19,
+            7
+          ],
+          [
+            7,
+            46
+          ]
+        ],
+        "tn_fail_correct": 19,
+        "fp_fail_predicted_pass": 7,
+        "fn_pass_predicted_fail": 7,
+        "tp_pass_correct": 46,
+        "roc_auc": 0.8298258345428157
+      },
+      "classification_report": "              precision    recall  f1-score   support\n\n        FAIL       0.73      0.73      0.73        26\n        PASS       0.87      0.87      0.87        53\n\n    accuracy                           0.82        79\n   macro avg       0.80      0.80      0.80        79\nweighted avg       0.82      0.82      0.82        79\n"
+    }
+  },
+  "initial_selected_model": "Logistic Regression",
+  "sample_predictions_first_15": [
+    {
+      "Student_Index": 305,
+      "G1": 14,
+      "G2": 12,
+      "Actual_G3": 12,
+      "Absences": 8,
+      "Failures": 1,
+      "Actual": "PASS",
+      "Predicted": "PASS",
+      "Correct": true,
+      "Prob_PASS": 0.9798,
+      "Prob_FAIL": 0.0202
+    },
+    {
+      "Student_Index": 225,
+      "G1": 9,
+      "G2": 8,
+      "Actual_G3": 7,
+      "Absences": 16,
+      "Failures": 1,
+      "Actual": "FAIL",
+      "Predicted": "FAIL",
+      "Correct": true,
+      "Prob_PASS": 0.0799,
+      "Prob_FAIL": 0.9201
+    },
+    {
+      "Student_Index": 237,
+      "G1": 13,
+      "G2": 12,
+      "Actual_G3": 12,
+      "Absences": 20,
+      "Failures": 0,
+      "Actual": "PASS",
+      "Predicted": "PASS",
+      "Correct": true,
+      "Prob_PASS": 0.9839,
+      "Prob_FAIL": 0.0161
+    },
+    {
+      "Student_Index": 318,
+      "G1": 11,
+      "G2": 11,
+      "Actual_G3": 10,
+      "Absences": 0,
+      "Failures": 0,
+      "Actual": "PASS",
+      "Predicted": "PASS",
+      "Correct": true,
+      "Prob_PASS": 0.9036,
+      "Prob_FAIL": 0.0964
+    },
+    {
+      "Student_Index": 182,
+      "G1": 16,
+      "G2": 17,
+      "Actual_G3": 17,
+      "Absences": 0,
+      "Failures": 0,
+      "Actual": "PASS",
+      "Predicted": "PASS",
+      "Correct": true,
+      "Prob_PASS": 1.0,
+      "Prob_FAIL": 0.0
+    },
+    {
+      "Student_Index": 94,
+      "G1": 11,
+      "G2": 13,
+      "Actual_G3": 14,
+      "Absences": 6,
+      "Failures": 0,
+      "Actual": "PASS",
+      "Predicted": "PASS",
+      "Correct": true,
+      "Prob_PASS": 0.9812,
+      "Prob_FAIL": 0.0188
+    },
+    {
+      "Student_Index": 34,
+      "G1": 12,
+      "G2": 14,
+      "Actual_G3": 15,
+      "Absences": 0,
+      "Failures": 0,
+      "Actual": "PASS",
+      "Predicted": "PASS",
+      "Correct": true,
+      "Prob_PASS": 0.9987,
+      "Prob_FAIL": 0.0013
+    },
+    {
+      "Student_Index": 307,
+      "G1": 8,
+      "G2": 9,
+      "Actual_G3": 8,
+      "Absences": 38,
+      "Failures": 1,
+      "Actual": "FAIL",
+      "Predicted": "FAIL",
+      "Correct": true,
+      "Prob_PASS": 0.3027,
+      "Prob_FAIL": 0.6973
+    },
+    {
+      "Student_Index": 33,
+      "G1": 8,
+      "G2": 10,
+      "Actual_G3": 12,
+      "Absences": 0,
+      "Failures": 0,
+      "Actual": "PASS",
+      "Predicted": "PASS",
+      "Correct": true,
+      "Prob_PASS": 0.5317,
+      "Prob_FAIL": 0.4683
+    },
+    {
+      "Student_Index": 36,
+      "G1": 15,
+      "G2": 16,
+      "Actual_G3": 18,
+      "Absences": 2,
+      "Failures": 0,
+      "Actual": "PASS",
+      "Predicted": "PASS",
+      "Correct": true,
+      "Prob_PASS": 0.9999,
+      "Prob_FAIL": 0.0001
+    },
+    {
+      "Student_Index": 113,
+      "G1": 18,
+      "G2": 19,
+      "Actual_G3": 19,
+      "Absences": 10,
+      "Failures": 0,
+      "Actual": "PASS",
+      "Predicted": "PASS",
+      "Correct": true,
+      "Prob_PASS": 1.0,
+      "Prob_FAIL": 0.0
+    },
+    {
+      "Student_Index": 67,
+      "G1": 7,
+      "G2": 7,
+      "Actual_G3": 6,
+      "Absences": 4,
+      "Failures": 0,
+      "Actual": "FAIL",
+      "Predicted": "FAIL",
+      "Correct": true,
+      "Prob_PASS": 0.0262,
+      "Prob_FAIL": 0.9738
+    },
+    {
+      "Student_Index": 257,
+      "G1": 11,
+      "G2": 11,
+      "Actual_G3": 11,
+      "Absences": 12,
+      "Failures": 0,
+      "Actual": "PASS",
+      "Predicted": "PASS",
+      "Correct": true,
+      "Prob_PASS": 0.9468,
+      "Prob_FAIL": 0.0532
+    },
+    {
+      "Student_Index": 320,
+      "G1": 13,
+      "G2": 13,
+      "Actual_G3": 13,
+      "Absences": 23,
+      "Failures": 0,
+      "Actual": "PASS",
+      "Predicted": "PASS",
+      "Correct": true,
+      "Prob_PASS": 0.9964,
+      "Prob_FAIL": 0.0036
+    },
+    {
+      "Student_Index": 255,
+      "G1": 7,
+      "G2": 9,
+      "Actual_G3": 8,
+      "Absences": 2,
+      "Failures": 1,
+      "Actual": "FAIL",
+      "Predicted": "FAIL",
+      "Correct": true,
+      "Prob_PASS": 0.2592,
+      "Prob_FAIL": 0.7408
+    }
+  ],
+  "misclassified_test_records": [
+    {
+      "Student_Index": 43,
+      "G1": 8,
+      "G2": 8,
+      "Actual_G3": 11,
+      "Absences": 0,
+      "Failures": 0,
+      "Actual": "PASS",
+      "Predicted": "FAIL",
+      "Correct": false,
+      "Prob_PASS": 0.1798,
+      "Prob_FAIL": 0.8202
+    },
+    {
+      "Student_Index": 394,
+      "G1": 8,
+      "G2": 9,
+      "Actual_G3": 9,
+      "Absences": 5,
+      "Failures": 0,
+      "Actual": "FAIL",
+      "Predicted": "PASS",
+      "Correct": false,
+      "Prob_PASS": 0.5002,
+      "Prob_FAIL": 0.4998
+    },
+    {
+      "Student_Index": 283,
+      "G1": 8,
+      "G2": 9,
+      "Actual_G3": 10,
+      "Absences": 4,
+      "Failures": 0,
+      "Actual": "PASS",
+      "Predicted": "FAIL",
+      "Correct": false,
+      "Prob_PASS": 0.2551,
+      "Prob_FAIL": 0.7449
+    },
+    {
+      "Student_Index": 281,
+      "G1": 11,
+      "G2": 9,
+      "Actual_G3": 10,
+      "Absences": 19,
+      "Failures": 1,
+      "Actual": "PASS",
+      "Predicted": "FAIL",
+      "Correct": false,
+      "Prob_PASS": 0.4879,
+      "Prob_FAIL": 0.5121
+    },
+    {
+      "Student_Index": 2,
+      "G1": 7,
+      "G2": 8,
+      "Actual_G3": 10,
+      "Absences": 10,
+      "Failures": 3,
+      "Actual": "PASS",
+      "Predicted": "FAIL",
+      "Correct": false,
+      "Prob_PASS": 0.0238,
+      "Prob_FAIL": 0.9762
+    },
+    {
+      "Student_Index": 199,
+      "G1": 9,
+      "G2": 9,
+      "Actual_G3": 10,
+      "Absences": 0,
+      "Failures": 0,
+      "Actual": "PASS",
+      "Predicted": "FAIL",
+      "Correct": false,
+      "Prob_PASS": 0.4614,
+      "Prob_FAIL": 0.5386
+    },
+    {
+      "Student_Index": 78,
+      "G1": 8,
+      "G2": 8,
+      "Actual_G3": 10,
+      "Absences": 2,
+      "Failures": 3,
+      "Actual": "PASS",
+      "Predicted": "FAIL",
+      "Correct": false,
+      "Prob_PASS": 0.0296,
+      "Prob_FAIL": 0.9704
+    },
+    {
+      "Student_Index": 193,
+      "G1": 8,
+      "G2": 9,
+      "Actual_G3": 10,
+      "Absences": 8,
+      "Failures": 0,
+      "Actual": "PASS",
+      "Predicted": "FAIL",
+      "Correct": false,
+      "Prob_PASS": 0.3205,
+      "Prob_FAIL": 0.6795
+    },
+    {
+      "Student_Index": 317,
+      "G1": 9,
+      "G2": 10,
+      "Actual_G3": 9,
+      "Absences": 9,
+      "Failures": 0,
+      "Actual": "FAIL",
+      "Predicted": "PASS",
+      "Correct": false,
+      "Prob_PASS": 0.5332,
+      "Prob_FAIL": 0.4668
+    },
+    {
+      "Student_Index": 321,
+      "G1": 11,
+      "G2": 9,
+      "Actual_G3": 9,
+      "Absences": 12,
+      "Failures": 0,
+      "Actual": "FAIL",
+      "Predicted": "PASS",
+      "Correct": false,
+      "Prob_PASS": 0.8297,
+      "Prob_FAIL": 0.1703
+    },
+    {
+      "Student_Index": 126,
+      "G1": 7,
+      "G2": 10,
+      "Actual_G3": 11,
+      "Absences": 0,
+      "Failures": 0,
+      "Actual": "PASS",
+      "Predicted": "FAIL",
+      "Correct": false,
+      "Prob_PASS": 0.3333,
+      "Prob_FAIL": 0.6667
+    },
+    {
+      "Student_Index": 55,
+      "G1": 8,
+      "G2": 9,
+      "Actual_G3": 10,
+      "Absences": 8,
+      "Failures": 0,
+      "Actual": "PASS",
+      "Predicted": "FAIL",
+      "Correct": false,
+      "Prob_PASS": 0.2276,
+      "Prob_FAIL": 0.7724
+    },
+    {
+      "Student_Index": 355,
+      "G1": 10,
+      "G2": 9,
+      "Actual_G3": 9,
+      "Absences": 0,
+      "Failures": 0,
+      "Actual": "FAIL",
+      "Predicted": "PASS",
+      "Correct": false,
+      "Prob_PASS": 0.7771,
+      "Prob_FAIL": 0.2229
+    }
+  ],
+  "hypothetical_predictions": [
+    {
+      "case": "At-Risk Student (Hypothetical)",
+      "inputs": {
+        "G1": 8,
+        "G2": 8,
+        "studytime": 1,
+        "failures": 1,
+        "absences": 14,
+        "traveltime": 2,
+        "freetime": 4,
+        "goout": 4,
+        "schoolsup": "no",
+        "famsup": "no",
+        "paid": "no",
+        "activities": "no",
+        "higher": "yes",
+        "internet": "yes"
+      },
+      "initial_model": "Logistic Regression",
+      "initial_predicted": "FAIL",
+      "initial_prob_pass": 0.1771,
+      "final_model": "Tuned Decision Tree",
+      "final_predicted": "FAIL",
+      "final_prob_pass": 0.04
+    },
+    {
+      "case": "Strong Student (Hypothetical)",
+      "inputs": {
+        "G1": 14,
+        "G2": 15,
+        "studytime": 3,
+        "failures": 0,
+        "absences": 2,
+        "traveltime": 1,
+        "freetime": 3,
+        "goout": 2,
+        "schoolsup": "no",
+        "famsup": "yes",
+        "paid": "no",
+        "activities": "yes",
+        "higher": "yes",
+        "internet": "yes"
+      },
+      "initial_model": "Logistic Regression",
+      "initial_predicted": "PASS",
+      "initial_prob_pass": 0.9995,
+      "final_model": "Tuned Decision Tree",
+      "final_predicted": "PASS",
+      "final_prob_pass": 1.0
+    }
+  ],
+  "feature_importance": {
+    "logistic_regression_coefficients": [
+      {
+        "Feature": "G2",
+        "Coefficient": 3.9096168483725533
+      },
+      {
+        "Feature": "G1",
+        "Coefficient": 1.3310012002980391
+      },
+      {
+        "Feature": "traveltime",
+        "Coefficient": 0.452126354534821
+      },
+      {
+        "Feature": "activities_no",
+        "Coefficient": 0.3213639787775887
+      },
+      {
+        "Feature": "internet_no",
+        "Coefficient": 0.2959158293916385
+      },
+      {
+        "Feature": "higher_yes",
+        "Coefficient": 0.20713322934940662
+      },
+      {
+        "Feature": "schoolsup_no",
+        "Coefficient": 0.20584867529499268
+      },
+      {
+        "Feature": "famsup_yes",
+        "Coefficient": 0.08022267243156321
+      },
+      {
+        "Feature": "paid_no",
+        "Coefficient": 0.015739760804508944
+      },
+      {
+        "Feature": "paid_yes",
+        "Coefficient": -0.016934698633742997
+      },
+      {
+        "Feature": "goout",
+        "Coefficient": -0.02962969235205422
+      },
+      {
+        "Feature": "famsup_no",
+        "Coefficient": -0.08141761026079787
+      },
+      {
+        "Feature": "studytime",
+        "Coefficient": -0.18321158643589458
+      },
+      {
+        "Feature": "schoolsup_yes",
+        "Coefficient": -0.20704361312422695
+      },
+      {
+        "Feature": "higher_no",
+        "Coefficient": -0.20832816717864253
+      },
+      {
+        "Feature": "freetime",
+        "Coefficient": -0.2115488141337016
+      },
+      {
+        "Feature": "absences",
+        "Coefficient": -0.22662434196965667
+      },
+      {
+        "Feature": "internet_yes",
+        "Coefficient": -0.2971107672208736
+      },
+      {
+        "Feature": "failures",
+        "Coefficient": -0.31908553947934715
+      },
+      {
+        "Feature": "activities_yes",
+        "Coefficient": -0.32255891660682307
+      }
+    ],
+    "decision_tree_importances": [
+      {
+        "Feature": "G2",
+        "Importance": 0.7554025010920127
+      },
+      {
+        "Feature": "absences",
+        "Importance": 0.09192133749409855
+      },
+      {
+        "Feature": "famsup_yes",
+        "Importance": 0.030794541090259527
+      },
+      {
+        "Feature": "G1",
+        "Importance": 0.02564500274773886
+      },
+      {
+        "Feature": "traveltime",
+        "Importance": 0.02384092704847421
+      },
+      {
+        "Feature": "schoolsup_no",
+        "Importance": 0.015166524600486857
+      },
+      {
+        "Feature": "failures",
+        "Importance": 0.012133219680389504
+      },
+      {
+        "Feature": "studytime",
+        "Importance": 0.009554910498306724
+      },
+      {
+        "Feature": "activities_yes",
+        "Importance": 0.009099914760292118
+      },
+      {
+        "Feature": "freetime",
+        "Importance": 0.008852343549901819
+      },
+      {
+        "Feature": "activities_no",
+        "Importance": 0.006882934538799997
+      },
+      {
+        "Feature": "goout",
+        "Importance": 0.006406133175001109
+      },
+      {
+        "Feature": "paid_yes",
+        "Importance": 0.004299709724238027
+      },
+      {
+        "Feature": "schoolsup_yes",
+        "Importance": 0.0
+      },
+      {
+        "Feature": "famsup_no",
+        "Importance": 0.0
+      },
+      {
+        "Feature": "paid_no",
+        "Importance": 0.0
+      },
+      {
+        "Feature": "higher_no",
+        "Importance": 0.0
+      },
+      {
+        "Feature": "higher_yes",
+        "Importance": 0.0
+      },
+      {
+        "Feature": "internet_no",
+        "Importance": 0.0
+      },
+      {
+        "Feature": "internet_yes",
+        "Importance": 0.0
+      }
+    ],
+    "permutation_importance_selected": [
+      {
+        "Feature": "G2",
+        "Importance_Mean": 0.30698189758358996,
+        "Importance_Std": 0.03200309794911728
+      },
+      {
+        "Feature": "G1",
+        "Importance_Mean": 0.07920882890924838,
+        "Importance_Std": 0.013171109839271883
+      },
+      {
+        "Feature": "activities",
+        "Importance_Mean": 0.01414196294958311,
+        "Importance_Std": 0.0074312230346686835
+      },
+      {
+        "Feature": "absences",
+        "Importance_Mean": 0.011210325161340884,
+        "Importance_Std": 0.006400548417023702
+      },
+      {
+        "Feature": "failures",
+        "Importance_Mean": 0.009548072280309388,
+        "Importance_Std": 0.007919660046359024
+      },
+      {
+        "Feature": "traveltime",
+        "Importance_Mean": 0.0058687236469903425,
+        "Importance_Std": 0.008571773431999786
+      },
+      {
+        "Feature": "famsup",
+        "Importance_Mean": 0.0042951160091035554,
+        "Importance_Std": 0.004362909046000578
+      },
+      {
+        "Feature": "studytime",
+        "Importance_Mean": 0.003993629565243889,
+        "Importance_Std": 0.004760239350491674
+      },
+      {
+        "Feature": "schoolsup",
+        "Importance_Mean": 0.0038902214990074123,
+        "Importance_Std": 0.0029642130939834554
+      },
+      {
+        "Feature": "internet",
+        "Importance_Mean": 0.0020142952030742013,
+        "Importance_Std": 0.004558003401225845
+      },
+      {
+        "Feature": "higher",
+        "Importance_Mean": 0.0007167454901808035,
+        "Importance_Std": 0.004204155478750503
+      },
+      {
+        "Feature": "paid",
+        "Importance_Mean": 0.0,
+        "Importance_Std": 0.0
+      },
+      {
+        "Feature": "goout",
+        "Importance_Mean": -0.0002693239854620666,
+        "Importance_Std": 0.002431105370184485
+      },
+      {
+        "Feature": "freetime",
+        "Importance_Mean": -0.0033214954513351214,
+        "Importance_Std": 0.005041139175056725
+      }
+    ]
+  },
+  "tuned_models": {
+    "Logistic Regression": {
+      "best_params": {
+        "classifier__C": 10.0,
+        "classifier__class_weight": "balanced"
+      },
+      "cv_accuracy_mean": 0.9080853174603176,
+      "cv_f1_macro_mean": 0.8998662879337527,
+      "cv_f1_macro_std": 0.051821429004308875,
+      "cv_recall_fail_mean": 0.9133333333333334,
+      "train_metrics": {
+        "accuracy": 0.9272151898734177,
+        "precision_pass": 0.9748743718592965,
+        "recall_pass": 0.9150943396226415,
+        "f1_pass": 0.9440389294403893,
+        "precision_fail": 0.8461538461538461,
+        "recall_fail": 0.9519230769230769,
+        "f1_fail": 0.8959276018099548,
+        "precision_macro": 0.9105141090065714,
+        "recall_macro": 0.9335087082728593,
+        "f1_macro": 0.9199832656251721,
+        "f1_weighted": 0.9282048216126514,
+        "confusion_matrix": [
+          [
+            99,
+            5
+          ],
+          [
+            18,
+            194
+          ]
+        ],
+        "tn_fail_correct": 99,
+        "fp_fail_predicted_pass": 5,
+        "fn_pass_predicted_fail": 18,
+        "tp_pass_correct": 194,
+        "roc_auc": 0.9860758345428157
+      },
+      "test_metrics": {
+        "accuracy": 0.8481012658227848,
+        "precision_pass": 0.9555555555555556,
+        "recall_pass": 0.8113207547169812,
+        "f1_pass": 0.8775510204081632,
+        "precision_fail": 0.7058823529411765,
+        "recall_fail": 0.9230769230769231,
+        "f1_fail": 0.8,
+        "precision_macro": 0.8307189542483661,
+        "recall_macro": 0.8671988388969522,
+        "f1_macro": 0.8387755102040817,
+        "f1_weighted": 0.8520278997675018,
+        "confusion_matrix": [
+          [
+            24,
+            2
+          ],
+          [
+            10,
+            43
+          ]
+        ],
+        "tn_fail_correct": 24,
+        "fp_fail_predicted_pass": 2,
+        "fn_pass_predicted_fail": 10,
+        "tp_pass_correct": 43,
+        "roc_auc": 0.9426705370101596
+      },
+      "classification_report": "              precision    recall  f1-score   support\n\n        FAIL       0.71      0.92      0.80        26\n        PASS       0.96      0.81      0.88        53\n\n    accuracy                           0.85        79\n   macro avg       0.83      0.87      0.84        79\nweighted avg       0.87      0.85      0.85        79\n"
+    },
+    "Decision Tree": {
+      "best_params": {
+        "classifier__class_weight": null,
+        "classifier__max_depth": 2,
+        "classifier__min_samples_leaf": 1,
+        "classifier__min_samples_split": 2
+      },
+      "cv_accuracy_mean": 0.9303571428571429,
+      "cv_f1_macro_mean": 0.9228711559858181,
+      "cv_f1_macro_std": 0.022585991867690378,
+      "cv_recall_fail_mean": 0.9323809523809524,
+      "train_metrics": {
+        "accuracy": 0.930379746835443,
+        "precision_pass": 0.9656862745098039,
+        "recall_pass": 0.9292452830188679,
+        "f1_pass": 0.9471153846153846,
+        "precision_fail": 0.8660714285714286,
+        "recall_fail": 0.9326923076923077,
+        "f1_fail": 0.8981481481481481,
+        "precision_macro": 0.9158788515406162,
+        "recall_macro": 0.9309687953555879,
+        "f1_macro": 0.9226317663817664,
+        "f1_weighted": 0.9309995852717371,
+        "confusion_matrix": [
+          [
+            97,
+            7
+          ],
+          [
+            15,
+            197
+          ]
+        ],
+        "tn_fail_correct": 97,
+        "fp_fail_predicted_pass": 7,
+        "fn_pass_predicted_fail": 15,
+        "tp_pass_correct": 197,
+        "roc_auc": 0.9739432148040639
+      },
+      "test_metrics": {
+        "accuracy": 0.8734177215189873,
+        "precision_pass": 0.9777777777777777,
+        "recall_pass": 0.8301886792452831,
+        "f1_pass": 0.8979591836734694,
+        "precision_fail": 0.7352941176470589,
+        "recall_fail": 0.9615384615384616,
+        "f1_fail": 0.8333333333333334,
+        "precision_macro": 0.8565359477124184,
+        "recall_macro": 0.8958635703918723,
+        "f1_macro": 0.8656462585034014,
+        "f1_weighted": 0.8766899164729183,
+        "confusion_matrix": [
+          [
+            25,
+            1
+          ],
+          [
+            9,
+            44
+          ]
+        ],
+        "tn_fail_correct": 25,
+        "fp_fail_predicted_pass": 1,
+        "fn_pass_predicted_fail": 9,
+        "tp_pass_correct": 44,
+        "roc_auc": 0.940856313497823
+      },
+      "classification_report": "              precision    recall  f1-score   support\n\n        FAIL       0.74      0.96      0.83        26\n        PASS       0.98      0.83      0.90        53\n\n    accuracy                           0.87        79\n   macro avg       0.86      0.90      0.87        79\nweighted avg       0.90      0.87      0.88        79\n"
+    },
+    "KNN": {
+      "best_params": {
+        "classifier__metric": "euclidean",
+        "classifier__n_neighbors": 7,
+        "classifier__weights": "uniform"
+      },
+      "cv_accuracy_mean": 0.8542162698412697,
+      "cv_f1_macro_mean": 0.8289503063864341,
+      "cv_f1_macro_std": 0.0616423223409676,
+      "cv_recall_fail_mean": 0.7019047619047619,
+      "train_metrics": {
+        "accuracy": 0.8892405063291139,
+        "precision_pass": 0.8831168831168831,
+        "recall_pass": 0.9622641509433962,
+        "f1_pass": 0.9209932279909706,
+        "precision_fail": 0.9058823529411765,
+        "recall_fail": 0.7403846153846154,
+        "f1_fail": 0.8148148148148148,
+        "precision_macro": 0.8944996180290298,
+        "recall_macro": 0.8513243831640058,
+        "f1_macro": 0.8679040214028927,
+        "f1_weighted": 0.8860484337810967,
+        "confusion_matrix": [
+          [
+            77,
+            27
+          ],
+          [
+            8,
+            204
+          ]
+        ],
+        "tn_fail_correct": 77,
+        "fp_fail_predicted_pass": 27,
+        "fn_pass_predicted_fail": 8,
+        "tp_pass_correct": 204,
+        "roc_auc": 0.9683644775036284
+      },
+      "test_metrics": {
+        "accuracy": 0.8227848101265823,
+        "precision_pass": 0.8679245283018868,
+        "recall_pass": 0.8679245283018868,
+        "f1_pass": 0.8679245283018868,
+        "precision_fail": 0.7307692307692307,
+        "recall_fail": 0.7307692307692307,
+        "f1_fail": 0.7307692307692307,
+        "precision_macro": 0.7993468795355587,
+        "recall_macro": 0.7993468795355587,
+        "f1_macro": 0.7993468795355587,
+        "f1_weighted": 0.8227848101265823,
+        "confusion_matrix": [
+          [
+            19,
+            7
+          ],
+          [
+            7,
+            46
+          ]
+        ],
+        "tn_fail_correct": 19,
+        "fp_fail_predicted_pass": 7,
+        "fn_pass_predicted_fail": 7,
+        "tp_pass_correct": 46,
+        "roc_auc": 0.8661103047895502
+      },
+      "classification_report": "              precision    recall  f1-score   support\n\n        FAIL       0.73      0.73      0.73        26\n        PASS       0.87      0.87      0.87        53\n\n    accuracy                           0.82        79\n   macro avg       0.80      0.80      0.80        79\nweighted avg       0.82      0.82      0.82        79\n"
+    }
+  },
+  "compact_feature_experiment": {
+    "features": [
+      "G1",
+      "G2",
+      "failures",
+      "absences",
+      "studytime"
+    ],
+    "best_params": {
+      "classifier__C": 2.0,
+      "classifier__class_weight": "balanced"
+    },
+    "cv_accuracy_mean": 0.9113095238095239,
+    "cv_f1_macro_mean": 0.9039699876984351,
+    "cv_f1_macro_std": 0.03893655986101509,
+    "cv_recall_fail_mean": 0.9419047619047619,
+    "train_metrics": {
+      "accuracy": 0.9145569620253164,
+      "precision_pass": 0.964824120603015,
+      "recall_pass": 0.9056603773584906,
+      "f1_pass": 0.9343065693430657,
+      "precision_fail": 0.8290598290598291,
+      "recall_fail": 0.9326923076923077,
+      "f1_fail": 0.8778280542986425,
+      "precision_macro": 0.896941974831422,
+      "recall_macro": 0.9191763425253991,
+      "f1_macro": 0.9060673118208541,
+      "f1_weighted": 0.9157187036322428,
+      "confusion_matrix": [
+        [
+          97,
+          7
+        ],
+        [
+          20,
+          192
+        ]
+      ],
+      "tn_fail_correct": 97,
+      "fp_fail_predicted_pass": 7,
+      "fn_pass_predicted_fail": 20,
+      "tp_pass_correct": 192,
+      "roc_auc": 0.9804290638606676
+    },
+    "test_metrics": {
+      "accuracy": 0.8481012658227848,
+      "precision_pass": 0.9767441860465116,
+      "recall_pass": 0.7924528301886793,
+      "f1_pass": 0.875,
+      "precision_fail": 0.6944444444444444,
+      "recall_fail": 0.9615384615384616,
+      "f1_fail": 0.8064516129032258,
+      "precision_macro": 0.835594315245478,
+      "recall_macro": 0.8769956458635704,
+      "f1_macro": 0.8407258064516129,
+      "f1_weighted": 0.8524397713352388,
+      "confusion_matrix": [
+        [
+          25,
+          1
+        ],
+        [
+          11,
+          42
+        ]
+      ],
+      "tn_fail_correct": 25,
+      "fp_fail_predicted_pass": 1,
+      "fn_pass_predicted_fail": 11,
+      "tp_pass_correct": 42,
+      "roc_auc": 0.9586357039187228
+    }
+  },
+  "final_selected_model": {
+    "name": "Tuned Decision Tree",
+    "cv_f1_macro_mean": 0.9228711559858181,
+    "test_metrics": {
+      "accuracy": 0.8734177215189873,
+      "precision_pass": 0.9777777777777777,
+      "recall_pass": 0.8301886792452831,
+      "f1_pass": 0.8979591836734694,
+      "precision_fail": 0.7352941176470589,
+      "recall_fail": 0.9615384615384616,
+      "f1_fail": 0.8333333333333334,
+      "precision_macro": 0.8565359477124184,
+      "recall_macro": 0.8958635703918723,
+      "f1_macro": 0.8656462585034014,
+      "f1_weighted": 0.8766899164729183,
+      "confusion_matrix": [
+        [
+          25,
+          1
+        ],
+        [
+          9,
+          44
+        ]
+      ],
+      "tn_fail_correct": 25,
+      "fp_fail_predicted_pass": 1,
+      "fn_pass_predicted_fail": 9,
+      "tp_pass_correct": 44,
+      "roc_auc": 0.940856313497823
+    }
+  }
+}
